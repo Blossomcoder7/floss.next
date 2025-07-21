@@ -1,4 +1,3 @@
-
 import MotionOverlay from "@/components/animated/MotionOverlay";
 import clsx from "clsx";
 import { motion } from "motion/react";
@@ -59,6 +58,7 @@ const Section4 = () => {
       ],
     },
   ];
+
   return (
     <div className="fex flex-col m w-full space-y-10">
       {/* //hading area */}
@@ -100,7 +100,24 @@ const Section4 = () => {
       </div>
       <div className="grid grid-cols-1  md:grid-cols-3 auto-rows-max gap-y-10 md:gap-x-10 px-10 md:px-20">
         {data?.map((a, idx) => (
-          <div
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 250,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.1,
+            }}
+            transition={{
+              ease: "easeInOut",
+              duration: 0.7,
+              delay: idx * 0.1,
+            }}
             key={`show-items-${idx}`}
             className="w-full col-span-full md:col-span-1 max-h-full flex flex-col bg-[#F8F3E4] rounded-md overflow-hidden"
           >
@@ -145,7 +162,7 @@ const Section4 = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

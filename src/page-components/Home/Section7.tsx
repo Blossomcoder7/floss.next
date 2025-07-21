@@ -1,27 +1,60 @@
-
-
 import Image from "next/image";
 import React from "react";
 import mint from "@/assets/images/corner-mint.png";
+import { motion } from "motion/react";
 const Section7 = () => {
   return (
     <div className="w-full flex flex-col relative justify-center bg-[#FFFCF3] overflow-hidden text-[#231F20] items-center py-20">
-      <div className="absolute w-40 -bottom-12 -right-12 rotate-45 h-40 flex items-center justify-center">
+      <motion.div
+        initial={{
+          opacity: 0,
+        }}
+        whileInView={{
+          opacity: 1,
+        }}
+        viewport={{
+          once: true,
+          amount: 0.1,
+        }}
+        transition={{
+          ease: "easeInOut",
+          duration: 0.7,
+          delay: 1,
+        }}
+        className="absolute w-40 -bottom-12 -right-12 rotate-45 h-40 flex items-center justify-center"
+      >
         <Image
           src={mint}
           alt="corner"
           className="object-contain w-full h-full"
           quality={100}
         />
-      </div>
-      <div className="absolute w-40 -top-10 -left-10 h-40 flex items-center justify-center">
+      </motion.div>
+      <motion.div
+        initial={{
+          opacity: 0,
+        }}
+        whileInView={{
+          opacity: 1,
+        }}
+        viewport={{
+          once: true,
+          amount: 0.1,
+        }}
+        transition={{
+          ease: "easeInOut",
+          duration: 0.7,
+          delay: 1,
+        }}
+        className="absolute w-40 -top-10 -left-10 h-40 flex items-center justify-center"
+      >
         <Image
           src={mint}
           alt="corner"
           className="object-contain w-full h-full"
           quality={100}
         />
-      </div>
+      </motion.div>
       <div className="max-w-lg px-10 md:px-14 flex flex-col gap-5 justify-center items-center ">
         <div className="w-full text-center italic font-thin text-[clamp(70px,4vw,80px)]">
           Join floss

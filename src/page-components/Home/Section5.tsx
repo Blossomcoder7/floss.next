@@ -1,4 +1,4 @@
-
+"use client"
 import { FaArrowRight } from "react-icons/fa";
 import { FaArrowLeft } from "react-icons/fa";
 import React from "react";
@@ -7,6 +7,7 @@ import strawCor from "@/assets/images/straw-corner.png";
 import Image from "next/image";
 import left from "@/assets/images/left.png";
 import right from "@/assets/images/right.png";
+import { motion } from "motion/react";
 
 const Section5 = () => {
   return (
@@ -29,7 +30,24 @@ const Section5 = () => {
           quality={100}
         />
       </div>
-      <div className="absolute left-20 top-10 w-52 h-52">
+      <motion.div
+        initial={{
+          opacity: 0,
+        }}
+        whileInView={{
+          opacity: 1,
+        }}
+        viewport={{
+          once: true,
+          amount: 0.1,
+        }}
+        transition={{
+          ease: "easeInOut",
+          duration: 0.7,
+          delay: 1,
+        }}
+        className="absolute left-20 top-10 w-52 h-52"
+      >
         <Image
           className="object-cover hidden md:block  w-full h-full"
           src={left}
@@ -37,8 +55,25 @@ const Section5 = () => {
           fill
           quality={100}
         />
-      </div>
-      <div className="absolute right-20 bottom-10 w-52 h-52">
+      </motion.div>
+      <motion.div
+        initial={{
+          opacity: 0,
+        }}
+        whileInView={{
+          opacity: 1,
+        }}
+        viewport={{
+          once: true,
+          amount: 0.1,
+        }}
+        transition={{
+          ease: "easeInOut",
+          duration: 0.7,
+          delay: 1,
+        }}
+        className="absolute right-20 bottom-10 w-52 h-52"
+      >
         <Image
           className="object-cover  hidden md:block w-full h-full"
           src={right}
@@ -46,7 +81,7 @@ const Section5 = () => {
           fill
           quality={100}
         />
-      </div>
+      </motion.div>
       <div className="min-h-[16rem] py-32 w-full flex flex-col gap-5 items-center justify-center text-center text-[#231F20]">
         <p className="text-[clamp(70px,4vw,120px)] italic font-thin">Pure</p>
         <p className=" max-w-md text-[clamp(18px,2ve,24px)] font-normal">{`Free of dyes, harmful chemicals, and toxins such as BPA, PTFE, PFAS, SLS, and parabens, you can trust Purifloss is safe for everyone.`}</p>

@@ -1,3 +1,4 @@
+"use client"
 
 import React from "react";
 import mintIcon from "@/assets/images/mint-icon.png";
@@ -10,6 +11,7 @@ import strawCor from "@/assets/images/straw-corner.png";
 import Image from "next/image";
 import { FaStar } from "react-icons/fa";
 import clsx from "clsx";
+import { motion } from "motion/react";
 const Section2 = () => {
   const data = [
     {
@@ -41,6 +43,7 @@ const Section2 = () => {
       ],
     },
   ];
+
   return (
     <div className="flex flex-col md:flex-row justify-start items-start   bg-white  space-y-10 md:space-x-10 px-10 md:px-14 ">
       {data?.map((a, idx) => (
@@ -50,7 +53,24 @@ const Section2 = () => {
         >
           <div className=" w-full  flex flex-col relative ">
             <div className="min-h-[600px] w-full flex flex-col relative ">
-              <div className="absolute w-full z-1 h-full inset-0 flex items-center justify-center">
+              <motion.div
+                initial={{
+                  opacity: 0,
+                }}
+                whileInView={{
+                  opacity: 1,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.5,
+                }}
+                transition={{
+                  ease: "easeIn",
+                  duration: 1.2,
+                  delay: 0,
+                }}
+                className="absolute w-full z-1 h-full inset-0 flex items-center justify-center"
+              >
                 <Image
                   fill
                   className="w-full h-full object-center object-cover"
@@ -58,7 +78,7 @@ const Section2 = () => {
                   alt={a.title}
                   quality={100}
                 />
-              </div>
+              </motion.div>
               <div className="absolute bottom-5 w-full z-2 min-h-1/4 px-6">
                 <div className="w-full h-full min-h-fit bg-white flex-col space-y-4 rounded-md py-4 px-5">
                   <div className="flex flex-col md:flex-row md:items-center md:justify-start gap-2">
@@ -105,14 +125,30 @@ const Section2 = () => {
               )}
             >
               <div className="absolute z-1 -top-9 pointer-events-none -right-9">
-                <div className="w-32 h-32">
+                <motion.div
+                  initial={{
+                    opacity: 0,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                  }}
+                  viewport={{
+                    once: true,
+                    amount: 0.5,
+                  }}
+                  transition={{
+                    ease: "easeIn",
+                    duration: 1.2,
+                  }}
+                  className="w-32 h-32"
+                >
                   <Image
                     fill
                     src={a.corner}
                     alt="icon"
                     className="object-cover w-full h-full "
                   />
-                </div>
+                </motion.div>
               </div>
               <div className="relative z-2 flex flex-col text-[#231F20] space-y-2">
                 <span className="text-[clamp(22px,5vw,32px)] py-2">

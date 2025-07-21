@@ -1,8 +1,10 @@
+"use client"
 
 import Image from "next/image";
 import React from "react";
 import bg from "@/assets/images/about-us-sec-bg.png";
 import mint from "@/assets/images/mint-corner.png";
+import { motion } from "motion/react";
 
 const Section3 = () => {
   return (
@@ -25,7 +27,23 @@ const Section3 = () => {
           />
         </div>
       </div>
-      <div className="z-2 relative py-10 col-span-full md:col-span-1 md:-order-1 w-full h-full  text-[#231F20] p-5 pl-10 md:pl-14 space-y-4 ">
+      <motion.div
+        initial={{
+          opacity: 0,
+        }}
+        whileInView={{
+          opacity: 1,
+        }}
+        viewport={{
+          once: true,
+          amount: 0.5,
+        }}
+        transition={{
+          ease: "easeIn",
+          duration: 1,
+        }}
+        className="z-2 relative py-10 col-span-full md:col-span-1 md:-order-1 w-full h-full  text-[#231F20] p-5 pl-10 md:pl-14 space-y-4 "
+      >
         <div className=" italic text-[clamp(80px,6vw,95px)]">About Us</div>
         <div className="text-left text-pretty text-[clamp(20px,3vw,24px)]">
           {`Designed to be the best floss in existence, Purifloss stands above the
@@ -37,7 +55,7 @@ const Section3 = () => {
         <div className="w-fit px-10 text-white bg-gradient-to-r from-[#34633A] to-[#538C4D] py-3">
           Read More
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
