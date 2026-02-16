@@ -72,6 +72,7 @@ const HomeLoading = ({ children }: { children: ReactNode }) => {
             pinSpacing: true,
             scrub: 1,
             markers: false,
+            
             onUpdate: (self) => {
               const prog = self?.progress;
               if (prog >= 0.55) {
